@@ -96,3 +96,22 @@ func TestKeyRotation(t *testing.T) {
 		t.Fatalf("failed = %+v", all)
 	}
 }
+
+func TestInMaintenanceFollowsConfig(t *testing.T) {
+	down := false
+	m, err := perago.New(perago.Config{Maintenance: func() bool { return down }})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if m.InMaintenance() {
+		t.Fatal("up")
+	}
+	down = true
+	if !m.InMaintenance() {
+		t.Fatal("down")
+	}
+	plain, _ := perago.New(perago.Config{})
+	if plain.InMaintenance() {
+		t.Fatal("unset means never")
+	}
+}

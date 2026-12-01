@@ -167,7 +167,7 @@ func (m *Manager) Work(ctx context.Context, o WorkerOptions) (int, error) {
 			m.events.emit(jobCtx, WorkerStopping{Status: status})
 			return status, nil
 		}
-		if st.paused.Load() || (o.Maintenance != nil && o.Maintenance() && !o.Force) {
+		if st.paused.Load() || (!o.Force && (m.InMaintenance() || (o.Maintenance != nil && o.Maintenance()))) {
 			m.sleep(ctx, st, o.Sleep)
 			continue
 		}

@@ -57,6 +57,10 @@ type Config struct {
 	// PreviousKeys still decrypt jobs queued before a key rotation (APP_PREVIOUS_KEYS).
 	PreviousKeys [][]byte
 
+	// Maintenance reports maintenance mode. Workers started without WorkerOptions.Maintenance use
+	// it, and integrations (vigilo) read it through Manager.InMaintenance.
+	Maintenance func() bool
+
 	Logger *slog.Logger
 	Now    func() time.Time
 }
@@ -195,6 +199,9 @@ func (m *Manager) BatchStore() BatchStore { return m.batches }
 
 // Logger is the manager's logger.
 func (m *Manager) Logger() *slog.Logger { return m.log }
+
+// InMaintenance reports Config.Maintenance, false when it is not set.
+func (m *Manager) InMaintenance() bool { return m.cfg.Maintenance != nil && m.cfg.Maintenance() }
 
 // Now is the manager's clock.
 func (m *Manager) Now() time.Time { return m.now() }

@@ -110,7 +110,7 @@ Redis and Beanstalkd can wait for a job instead of polling (`BlockFor`); SQS lon
 
 ### Maintenance mode and queues
 
-Set `console.App.Maintenance` (or `WorkerOptions.Maintenance`) to a function that tells whether the application is in maintenance mode. While it returns true, workers take no jobs. `--force` makes them work anyway:
+Set `Config.Maintenance` (the manager reports it through `Manager.InMaintenance`, and vigilo reads it too), `console.App.Maintenance` or `WorkerOptions.Maintenance` to a function that tells whether the application is in maintenance mode. While it returns true, workers take no jobs. `--force` makes them work anyway:
 
 ```go
 app := &console.App{

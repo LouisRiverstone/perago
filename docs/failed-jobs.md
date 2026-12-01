@@ -124,7 +124,13 @@ perago queue:prune-failed              # older than 24 hours
 perago queue:prune-failed --hours=48
 ```
 
-Schedule it daily, with cron, a Kubernetes CronJob or a ticker in your application.
+Schedule it daily, with cron, a Kubernetes CronJob or a ticker in your application. With [vigilo](https://github.com/LouisRiverstone/vigilo), the scheduler of the same family, it is one line:
+
+```go
+vigiloperago.PruneFailed(schedule, manager, 48*time.Hour).Daily().OnOneServer()
+```
+
+`vigiloperago.PruneBatches` and `vigiloperago.MonitorQueues` schedule `queue:prune-batches` and `queue:monitor` the same way.
 
 ## Storing failed jobs in DynamoDB
 
