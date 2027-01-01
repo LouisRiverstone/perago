@@ -25,7 +25,7 @@ jobs:
         run: |
           out=$(gofmt -l .)
           if [ -n "$out" ]; then echo "$out"; exit 1; fi
-      - uses: golangci/golangci-lint-action@v8
+      - uses: golangci/golangci-lint-action@v10
         with: { version: v2.15.0, working-directory: "${{ matrix.module }}", args: "--config=${{ github.workspace }}/.golangci.yml" }
       - run: go vet ./...
       - run: go test -race -count=1 -covermode=atomic -coverprofile=coverage.out ./...
